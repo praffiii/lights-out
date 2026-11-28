@@ -345,6 +345,21 @@ test('Home to Weekend to Home keeps each page styled and the lap running', async
   expect(errors).toEqual([])
 })
 
+test('a pole lap reached from Home keeps the track in view behind the car', async ({ page, errors }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop')
+  await stubPole(page, 'interlagos')
+  await loaded(page, '/')
+  await page.locator('.weekend-box button.weekend').click()
+  await page.getByRole('link', { name: /Race weekend page/ }).click()
+  await page.waitForURL('**/weekend')
+  await stage(page).scrollIntoViewIfNeeded()
+  await expect(car(page)).toBeVisible()
+
+  await expect(car(page)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(car(page).locator('.head')).toHaveCSS('width', '14px')
+  expect(errors).toEqual([])
+})
+
 test('the P1 row fills with a bar as wide as the row', async ({ page, errors }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop')
   await loaded(page)
