@@ -99,7 +99,7 @@ export function Home() {
   )
 
   return (
-    <div ref={root}>
+    <div className="home-page" ref={root}>
       <Hero />
 
       <section className="chapters" aria-labelledby="start">
